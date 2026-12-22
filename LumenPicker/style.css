@@ -1,0 +1,10 @@
+:root{color-scheme:dark;font:15px/1.55 system-ui;background:#151923;color:#f0f3fb}
+body{margin:0;min-height:100vh;display:grid;place-items:center}
+main{max-width:440px;margin:20px;padding:28px;border-radius:18px;border:1px solid #424b61;background:#202638}
+h1{font-size:23px;margin:0}p{color:#c6cce0}#status{min-height:1.6em;color:#b7ceff}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filters label{display:grid;gap:4px;font-size:13px}
+.filters select{font:inherit;color:inherit;background:#151923;border:1px solid #59647d;border-radius:8px;padding:7px}
+button{font:inherit;padding:9px 14px;border:0;border-radius:10px;background:#a9c4ff;color:#132243;cursor:pointer}
+button+button{background:#35415e;color:#fff}button:disabled{opacity:.55;cursor:default}

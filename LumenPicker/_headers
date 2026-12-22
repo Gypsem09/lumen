@@ -1,0 +1,9 @@
+/*
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://accounts.google.com https://apis.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://accounts.google.com; frame-src 'self' https://accounts.google.com https://docs.google.com https://drive.google.com; connect-src 'self' https://accounts.google.com https://apis.google.com https://www.googleapis.com https://docs.google.com https://drive.google.com; img-src 'self' data: https:; object-src 'none'; base-uri 'none'
+/index.html
+  X-Frame-Options: DENY
+/
+  X-Frame-Options: DENY
+/picker-relay.html
+  Cache-Control: no-store

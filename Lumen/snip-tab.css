@@ -1,0 +1,3 @@
+body{margin:0;background:#101629;color:#edf4ff;font:14px system-ui}
+#capture{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#status{position:relative;text-align:center}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Add from Google Drive | Lumen</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="https://accounts.google.com/gsi/client"></script>
+<script defer src="https://apis.google.com/js/api.js"></script>
+<script defer src="picker.js"></script>
+</head>
+<body>
+<main>
+<h1>Add from Google Drive</h1>
+<p>Choose a Google account, then select the files you want to attach in Lumen.</p>
+<div class="filters">
+<label>Location<select id="driveLocation"><option value="all">All Drive files</option><option value="mine">My Drive</option><option value="shared">Shared with me</option><option value="starred">Starred</option></select></label>
+<label>File type<select id="driveType"><option value="all">All supported files</option><option value="pdf">PDFs</option><option value="images">Images</option><option value="text">Text and data</option><option value="docs">Google Docs</option><option value="sheets">Google Sheets</option><option value="slides">Google Slides</option></select></label>
+<label>Layout<select id="driveLayout"><option value="list">List</option><option value="grid">Grid</option></select></label>
+</div>
+<p id="status" role="status" aria-live="polite">Connecting to Lumen…</p>
+<div class="actions"><button id="authorize" disabled>Choose Google account</button><button id="cancel">Cancel</button></div>
+</main>
+</body>
+</html>

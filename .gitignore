@@ -1,0 +1,8 @@
+# Local configuration and generated files
+LumenPicker/config.js
+*.exe
+*.zip
+*.log
+.env
+.env.*
+.brave-profile/

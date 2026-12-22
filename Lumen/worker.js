@@ -1,0 +1,1 @@
+chrome.sidePanel.setPanelBehavior({openPanelOnActionClick:false})chrome.action.onClicked.addListener(tab=>{ const opened=chrome.sidePanel.open({windowId:tab.windowId}) chrome.runtime.sendMessage({type:'snip-toolbar-grant',tabId:tab.id,windowId:tab.windowId}).catch(()=>{}) opened.catch(()=>{})})

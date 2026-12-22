@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lumen</title>
+<link rel="stylesheet" href="style.css"><body>
+<header><strong><span class="star">✦</span> Lumen</strong><button id="fresh" title="New chat" aria-label="New chat">＋</button><button id="history" type="button">Chats</button><button id="engine">Account</button></header><dialog id="choices"><strong>Google Antigravity</strong><p id="availability"></p><p>Uses the account and quota of the official Antigravity CLI on this PC. Chats stay in the panel. Google may retain prompts and session history.</p><button id="refresh">Check connection</button><button id="switchAccount" type="button">Switch Google account</button><button id="interactiveSetup" type="button">Open Antigravity setup</button><p id="switchStatus" role="status"></p><hr><p>Automatically share the visible web tab with Google when you send a chat message. Use <strong>ans</strong> to scan a whole quiz.</p><button id="autoCapture">Enable automatic screen context</button><p id="autoCaptureStatus" role="status"></p><button id="clearVisualSearchPermissions" type="button">Clear remembered visual search permissions</button><p id="visualSearchPermissionsStatus" role="status"></p><button id="dismiss">Close</button></dialog>
+<dialog id="historyDialog"><strong>Saved chats</strong><div id="chatList"></div><p id="chatListStatus" role="status"></p><button id="closeHistory">Close</button></dialog>
+<dialog id="driveDialog"><strong>Add from Google Drive</strong>
+<p>Select one or more files in Google Picker. Only selected files are retrieved and added to the composer.</p>
+<details id="drivePickerConfig"><summary>Picker website</summary>
+<label for="drivePickerUrl">Deployed HTTPS URL</label>
+<input id="drivePickerUrl" type="url" autocomplete="off" placeholder="https://your-picker.example/">
+<p>Use the URL of Lumen’s hosted Picker page.</p></details>
+<p id="driveStatus" role="status" aria-live="polite"></p>
+<div class="dialogActions"><button type="button" id="driveClose">Close</button><button type="button" id="driveLaunch">Open Google Picker</button></div>
+</dialog>
+
+<main id="log"><div id="welcome"><span class="star">✦</span><h1>How can I help?</h1><p><span id="intro">Ask a question or attach a file.</span></p>
+<button class="idea">Summarize this page</button><button class="idea">Answer the questions on this page</button><button class="idea">Open YouTube</button></div></main>
+<footer><div id="review" hidden></div><div id="status" role="status"></div>
+<div id="menu" hidden>
+<button id="snip">Select from screen</button><button id="upload">Upload files</button><button id="drive">Add from Google Drive</button>
+<button id="code">〈〉 Import code</button><hr><button id="search">Search Google</button><button id="access">Enable website access</button></div>
+<input hidden type="file" multiple id="picker"><form><div id="tabCard" hidden><div class="tabText"><strong id="tabTitle"></strong><small id="tabOrigin"></small></div><button type="button" id="tabAudio">Share audio</button><button type="button" id="detachTab" aria-label="Remove tab context">×</button></div><div id="files"></div><textarea id="ask" required aria-label="Message" placeholder="Ask Lumen or type @ for tools" rows="2"></textarea>
+<div class="row"><button id="plus" type="button" aria-label="Tools" aria-expanded="false">＋</button>
+<label><input type="checkbox" id="page"><span>This tab</span></label>
+
+<button type="button" id="attachTab" hidden>Attach tab</button><div id="modelControl"><div id="modelMenu" hidden aria-label="Gemini models"><div id="modelRows"></div><p id="modelStatus" role="status"></p><button type="button" id="modelSignIn" hidden>Sign in with Google</button><div class="thinkingControl"><label for="thinkingLevel">Thinking level</label><select id="thinkingLevel" disabled><option value="">Auto</option></select></div><p id="lastModel" role="status"></p></div><button type="button" id="modelPicker" aria-expanded="false" aria-controls="modelMenu"><span id="modelLabel">Auto</span> <span class="modelCaret" aria-hidden="true">⌃</span></button></div><button id="send" aria-label="Send message">↑</button><button hidden type="button" id="stop">Stop</button></div></form>
+<nav><button id="chat" aria-pressed="true">Chat</button><button id="task" aria-pressed="false">Task</button></nav>
+<small id="privacy">Google Antigravity · Recent tab frames and shared audio are sent when you ask.</small></footer>
+<script src="browse.js"></script><script src="files.js"></script><script src="suggestions.js"></script><script src="markdown.js"></script><script src="panel.js"></script><script src="account.js"></script><script src="history.js"></script><script src="models.js"></script><script src="snipping-overlay.js"></script><script src="snipping.js"></script><script src="drive.js"></script></body></html>
+

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Lumen • Gemini page assistant",
+  "version": "1.0.21",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "nativeMessaging",
+    "storage"
+  ],
+  "action": {
+    "default_title": "Read with Lumen"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*",
+    "<all_urls>"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.googleapis.com/drive/v3/*"
+  ],
+  "version_name": "v1.0.21"
+}
