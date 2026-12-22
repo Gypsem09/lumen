@@ -56,3 +56,6 @@ dialog{width:min(92vw,410px);border:1px solid #414453;border-radius:24px;backgro
 dialog:modal{max-height:85vh;overflow:auto}
 @media(prefers-reduced-motion:no-preference){dialog[open],#menu:not([hidden]){animation:lumen-menu-in .14s ease-out}@keyframes lumen-menu-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
 #drivePickerConfig label{display:block;margin-top:8px}#drivePickerUrl{box-sizing:border-box;width:100%;padding:8px;border:1px solid #51596e;border-radius:8px;background:#1a1f2d;color:inherit}#driveLaunch{background:#a9c4ff;color:#101a34}
+
+.lumen-logo{width:26px;height:26px;vertical-align:middle;border-radius:6px}
+#welcome .lumen-logo{width:60px;height:60px;border-radius:14px}

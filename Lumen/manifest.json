@@ -11,7 +11,13 @@
     "storage"
   ],
   "action": {
-    "default_title": "Read with Lumen"
+    "default_title": "Read with Lumen",
+    "default_icon": {
+      "16": "icons/lumen-16.png",
+      "32": "icons/lumen-32.png",
+      "48": "icons/lumen-48.png",
+      "128": "icons/lumen-128.png"
+    }
   },
   "background": {
     "service_worker": "worker.js"
@@ -28,5 +34,11 @@
     "https://www.youtube.com/*",
     "https://www.googleapis.com/drive/v3/*"
   ],
-  "version_name": "v1.0.21"
+  "version_name": "v1.0.21",
+  "icons": {
+    "16": "icons/lumen-16.png",
+    "32": "icons/lumen-32.png",
+    "48": "icons/lumen-48.png",
+    "128": "icons/lumen-128.png"
+  }
 }

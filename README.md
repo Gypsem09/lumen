@@ -1,5 +1,7 @@
 # Lumen for Brave
 
+![Lumen logo](Lumen/icons/lumen-128.png)
+
 Lumen is an unpacked Chromium side-panel extension. An alternative of the Gemini extension for those who don't use Chrome but want the experience of the extension in their Brave Browser. On Windows it connects to the official Google Antigravity CLI through a small native messaging helper. Model access and limits come from that CLI and the signed-in account. A Gemini web subscription alone does not guarantee access to every CLI model.
 
 ## Download v1.0.21
