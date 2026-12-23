@@ -2,7 +2,8 @@
 param(
  [string]$BravePath = (Join-Path $env:ProgramFiles 'BraveSoftware/Brave-Browser/Application/brave.exe'),
  [switch]$TestNativeRegistration,
- [switch]$UseChromeRegistryFallback
+ [switch]$UseChromeRegistryFallback,
+ [switch]$TestLivePicker
 )
 $ErrorActionPreference='Stop'
 $id='abcdefghijklmnopabcdefghijklmnop'
@@ -14,6 +15,7 @@ $env:LUMEN_SMOKE_EXTENSION=(Resolve-Path (Join-Path $PSScriptRoot '../Lumen')).P
 $env:LUMEN_SMOKE_FIXTURE=(Resolve-Path (Join-Path $PSScriptRoot '../LumenBridge/pdf-fixture.cjs')).Path
 $env:LUMEN_SMOKE_REGISTER=[string][int]$TestNativeRegistration.IsPresent
 $env:LUMEN_SMOKE_FALLBACK=[string][int]$UseChromeRegistryFallback.IsPresent
+$env:LUMEN_SMOKE_LIVE_PICKER=[string][int]$TestLivePicker.IsPresent
 try{
 @'
 const {spawn,spawnSync}=require('node:child_process')
@@ -77,6 +79,25 @@ async function browser(){
    })
    assert.equal(result,true)
    console.log('PASS Lumen panel and native messaging API in fresh Brave profile')
+   if(process.env.LUMEN_SMOKE_LIVE_PICKER==='1'){
+    const connected=await new Promise((resolve,reject)=>{
+     const timer=setTimeout(()=>reject(Error('Live Picker handshake timed out')),20000)
+     ws.onmessage=e=>{const msg=JSON.parse(e.data);if(msg.id===4){clearTimeout(timer);resolve(msg.result?.result?.value)}}
+     const expression=`(async()=>{
+      startDrivePicker()
+      try{
+       for(let i=0;i<64&&driveOperation;i++){
+        if(driveOperation.channel)return true
+        await new Promise(resolve=>setTimeout(resolve,250))
+       }
+       return driveStatus.textContent||'No Picker channel established'
+      }finally{closeDriveOperation()}
+     })()`
+     ws.send(JSON.stringify({id:4,method:'Runtime.evaluate',params:{expression,userGesture:true,returnByValue:true,awaitPromise:true}}))
+    })
+    assert.equal(connected,true,String(connected))
+    console.log('PASS fresh Brave profile connected to the live default Picker without a configured URL')
+   }
    if(registered.length){
     const echo=await new Promise((resolve,reject)=>{
      const timer=setTimeout(()=>reject(Error('Native host connection timed out')),7000)

@@ -1,3 +1,4 @@
+const officialDrivePickerUrl='https://startling-belekoy-20ce8d.netlify.app/'
 const workspaceExports=Object.freeze({
  'application/vnd.google-apps.document':{mime:'text/plain',extension:'.txt'},
  'application/vnd.google-apps.spreadsheet':{mime:'text/csv',extension:'.csv'},
@@ -87,7 +88,7 @@ function finishDrive(operation,message){
 function startDrivePicker(){
  if(controller||driveOperation)return
  let url
- try{url=validatePickerUrl($('drivePickerUrl').value.trim())}
+ try{url=validatePickerUrl($('drivePickerUrl').value.trim()||officialDrivePickerUrl)}
  catch(error){driveStatus.textContent=error.message;return}
  const maxItems=10-attachments.length
  if(maxItems<1){driveStatus.textContent='Remove an attachment before adding more files.';return}
@@ -170,8 +171,8 @@ async function receiveDriveSelection(operation,data){
 }
 action('drive',async()=>{
  const saved=await chrome.storage.local.get('drivePickerUrl')
- $('drivePickerUrl').value=saved.drivePickerUrl||''
- $('drivePickerConfig').open=!saved.drivePickerUrl
+ $('drivePickerUrl').value=saved.drivePickerUrl||officialDrivePickerUrl
+ $('drivePickerConfig').open=false
  driveStatus.textContent=''
  driveDialog.showModal()
 })

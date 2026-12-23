@@ -15,14 +15,22 @@
 
 For a fresh profile, use a separate Brave user data directory or create a new Brave profile, load this release's unpacked folder, and use its displayed extension ID for registration. Native registration and the Antigravity CLI session are per Windows user; a fresh Brave profile does not isolate CLI sign-in.
 
-## Optional Google Drive Picker setup
+## Google Drive Picker
+
+Choose **+ → Add from Google Drive → Open Google Picker**, then choose a Google account and select files. The release has the hosted Picker URL already configured. Workspace administrator restrictions may apply.
+
+If you used an earlier unpacked build, the release now has a fixed extension ID. Register that ID with the Windows helper again. Brave stores chats separately for each extension ID, so keep your old installation if you need access to its chats.
+
+### Self-hosting the Picker
+
+The following steps are for maintainers who want to run their own Picker. Set the custom URL under **Advanced: use a different Picker**.
 
 Use your own Google Cloud project and public HTTPS static host. Chat and local uploads work without this setup.
 
 1. Enable **Google Picker API** and **Google Drive API**. Configure Google Auth Platform branding and audience, adding your account as a test user if the OAuth app is in Testing. Add the `https://www.googleapis.com/auth/drive.file` scope.
 2. Create a **Web application** OAuth client. Add the exact Picker HTTPS origin to **Authorized JavaScript origins**, without a path or trailing slash. This popup token flow does not need a redirect URI or a client secret.
 3. Create a browser API key restricted to **Google Picker API** and the referrers for your Picker site and `https://docs.google.com/*`. Copy `LumenPicker/config.example.js` to `LumenPicker/config.js`. Enter the restricted browser key, OAuth client ID, Cloud **project number**, and `chrome-extension://<your extension ID>` without a trailing slash. The browser key is visible to visitors by design; use the restrictions and keep secrets out of this file.
-4. Deploy only `index.html`, `picker.js`, `style.css`, `config.js`, and `_headers` from `LumenPicker` at the root of your static site. Netlify processes `_headers`. On other hosts apply equivalent headers. Keep the popup's opener link available; avoid `Cross-Origin-Opener-Policy: same-origin` on the Picker. [Google Picker setup guide](https://developers.google.com/workspace/drive/picker/guides/web-picker)
+4. Deploy only `index.html`, `picker.js`, `style.css`, `config.js`, `privacy.html`, and `_headers` from `LumenPicker` at the root of your static site. Netlify processes `_headers`. On other hosts apply equivalent headers. Keep the popup's opener link available; avoid `Cross-Origin-Opener-Policy: same-origin` on the Picker. [Google Picker setup guide](https://developers.google.com/workspace/drive/picker/guides/web-picker)
 5. In Lumen, choose **+ → Add from Google Drive → Picker website**, enter your HTTPS URL, and open the Picker. Under **File type**, choose **PDFs**, select a small text-based PDF, and confirm. Expect a chip named after the PDF in the Lumen composer and no PDF viewer tab. Ask a question whose answer is stated in the file and send it.
 
 Drive imports support images, text and code, and native Docs, Sheets and Slides as text or CSV exports. A PDF is fetched from Drive and converted locally to page-numbered text with bundled PDF.js. Lumen also attempts to render a first-page preview in the composer. PDF import allows up to 12 MB per source file, reads at most 200 pages, and keeps up to about 430 KB of extracted text within the shared 450 KB attachment text limit. Image-only scans need OCR first. Password-protected files, visual PDF layout and embedded images are unsupported. Drive attachments apply to the message you send; reattach the file for a follow-up that needs the original document text.

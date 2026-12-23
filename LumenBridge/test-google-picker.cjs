@@ -80,16 +80,16 @@ function testHostedPicker(){
  Response:{ACTION:'action',DOCUMENTS:'docs'},Document:{ID:'id'}
  }}
  const window={opener,google,close(){},LUMEN_PICKER_CONFIG:{
- apiKey:'public-test-key',clientId:'client',projectNumber:'123',extensionOrigin:'chrome-extension://test'
+ apiKey:'public-test-key',clientId:'client',projectNumber:'123',extensionOrigin:'chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
  },gapi:{load:(_,options)=>options.callback()},addEventListener:(name,callback)=>{onMessage=callback}}
  vm.runInNewContext(fs.readFileSync('LumenPicker/picker.js','utf8'),{window,google,gapi:window.gapi,URL,location:{origin:'https://picker.test',href:'https://picker.test/'},document:{getElementById:id=>nodes[id]}})
- assert.equal(messages[0].origin,'chrome-extension://test')
+ assert.equal(messages[0].origin,'chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
  const handshake={origin:'https://wrong.test',source:opener,data:{type:'lumen:picker:init',requestId:'request1',maxItems:3},ports:[{postMessage:data=>messages.push(data)}]}
  onMessage(handshake)
  assert.equal(nodes.authorize.disabled,true)
- onMessage({...handshake,origin:'chrome-extension://test',source:{}})
+ onMessage({...handshake,origin:'chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',source:{}})
  assert.equal(nodes.authorize.disabled,true)
- onMessage({...handshake,origin:'chrome-extension://test'})
+ onMessage({...handshake,origin:'chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'})
  assert.equal(nodes.authorize.disabled,false)
  nodes.authorize.onclick()
  assert.equal(tokenInit.scope,'https://www.googleapis.com/auth/drive.file')

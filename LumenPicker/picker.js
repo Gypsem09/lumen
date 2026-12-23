@@ -1,4 +1,5 @@
 const config=window.LUMEN_PICKER_CONFIG
+const allowedOrigins=new Set([config.extensionOrigin,config.releaseExtensionOrigin].filter(origin=>/^chrome-extension:\/\/[a-p]{32}$/.test(origin||'')))
 const scope='https://www.googleapis.com/auth/drive.file'
 const status=document.getElementById('status')
 const authorize=document.getElementById('authorize')
@@ -21,7 +22,7 @@ function fail(message){
 }
 
 window.addEventListener('message',event=>{
- if(channel||event.origin!==config.extensionOrigin||event.source!==window.opener)return
+ if(channel||!allowedOrigins.has(event.origin)||event.source!==window.opener)return
  if(event.data?.type!=='lumen:picker:init'||typeof event.data.requestId!=='string'||!event.ports[0])return
  channel=event.ports[0]
  channel.onmessage=message=>{
@@ -107,7 +108,7 @@ if(!window.opener){
 }else if(!window.gapi||!window.google?.accounts?.oauth2){
  status.textContent='Google’s scripts could not load. Check your network and reload.'
 }else{
- window.opener.postMessage({type:'lumen:picker:ready'},config.extensionOrigin)
+ for(const origin of allowedOrigins)window.opener.postMessage({type:'lumen:picker:ready'},origin)
  gapi.load('picker',{
  callback:()=>{pickerReady=true;updateReady()},
  onerror:()=>{status.textContent='Google Picker failed to load. Reload to retry.'},

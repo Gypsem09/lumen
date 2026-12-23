@@ -1,6 +1,9 @@
-# Lumen v1.2 source preview
+# Lumen v1.2.1 source preview
 
 ## What's new
+
+- The Drive Picker uses the official hosted URL by default. Sign in and select files without setting up Google Cloud or hosting a Picker.
+- This release has a fixed extension ID. Existing users may need to register that ID with the helper again. Older chats remain with the prior installation.
 
 - Quiz Auto Browse selects and verifies answers, supports multiple questions on Google Forms, and can work through supported embedded Riddle quizzes.
 - Use Stop to interrupt. Lumen pauses before final submission or results and does not request browsing-history access.
