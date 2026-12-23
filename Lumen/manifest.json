@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lumen • Gemini page assistant",
-  "version": "1.0.21",
+  "version": "1.2",
   "minimum_chrome_version": "116",
   "permissions": [
     "activeTab",
@@ -34,7 +34,7 @@
     "https://www.youtube.com/*",
     "https://www.googleapis.com/drive/v3/*"
   ],
-  "version_name": "v1.0.21",
+  "version_name": "v1.2",
   "icons": {
     "16": "icons/lumen-16.png",
     "32": "icons/lumen-32.png",

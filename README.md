@@ -8,7 +8,7 @@ Lumen is an AI side panel for your browser. Ask questions about a page, attach s
 
 ## Get started
 
-1. [Download the v1.0.21 prerelease ZIP](https://github.com/Gypsem09/lumen/releases/download/v1.0.21/lumen-v1.0.21-source.zip) and extract it.
+1. [Download the v1.2 prerelease ZIP](https://github.com/Gypsem09/lumen/releases/download/v1.2/lumen-v1.2-source.zip) and extract it.
 2. In Brave, open `brave://extensions`, turn on **Developer mode**, then choose **Load unpacked** and select the extracted `Lumen` folder.
 3. Follow the [Windows setup guide](SETUP.md#install-on-windows) to install Google Antigravity, register the helper, and sign in.
 

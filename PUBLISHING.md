@@ -15,7 +15,7 @@ git init -b main
 git add -- .
 git diff --cached --name-only
 git diff --cached --stat
-git commit -m "Prepare Lumen v1.0.21"
+git commit -m "Prepare Lumen v1.2"
 gh repo create lumen --public --source . --remote origin --push
 gh repo view --json nameWithOwner,visibility,url
 ```
@@ -25,7 +25,7 @@ The file list should contain the extension, the native source and tests, sanitiz
 To publish a GitHub Release in the repository after carrying out the manual checks in VERIFICATION.md, run this from the release folder with the ZIP beside it:
 
 ```powershell
-gh release create v1.0.21 "../lumen-v1.0.21-source.zip" --title "Lumen v1.0.21" --notes-file RELEASE-NOTES.md --prerelease
+gh release create v1.2 "../lumen-v1.2-source.zip" --title "Lumen v1.2" --notes-file RELEASE-NOTES.md --prerelease
 ```
 
 Leave the original code unlicensed until the owner chooses a license.

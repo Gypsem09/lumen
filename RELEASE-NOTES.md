@@ -1,4 +1,10 @@
-# Lumen v1.0.21 source preview
+# Lumen v1.2 source preview
+
+## What's new
+
+- Quiz Auto Browse selects and verifies answers, supports multiple questions on Google Forms, and can work through supported embedded Riddle quizzes.
+- Use Stop to interrupt. Lumen pauses before final submission or results and does not request browsing-history access.
+- Quiz flow was verified with simulated tests. Live Brave coverage is still limited.
 
 First public GitHub prerelease for Lumen on Windows and Brave.
 
