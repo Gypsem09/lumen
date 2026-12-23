@@ -8,11 +8,9 @@ Lumen is an AI side panel for your browser. Ask questions about a page, attach s
 
 ## Get started
 
-1. [Download and run Lumen Setup for Windows](https://github.com/Gypsem09/lumen/releases/download/v1.2.1/lumen-v1.2.1-windows-setup.exe). It installs the files and registers the helper for your Windows account.
-2. In Brave, turn on **Developer mode**, choose **Load unpacked**, and paste the folder path copied by Lumen Setup.
-3. Install the [Google Antigravity CLI](https://antigravity.google/) if needed, then open Lumen and sign in.
-
-See the [setup guide](SETUP.md#install-on-windows) for details or use the [source ZIP](https://github.com/Gypsem09/lumen/releases/download/v1.2.1/lumen-v1.2.1-source.zip) for manual installation.
+1. [Download the v1.2.1 prerelease ZIP](https://github.com/Gypsem09/lumen/releases/download/v1.2.1/lumen-v1.2.1-source.zip) and extract it.
+2. In Brave, open `brave://extensions`, turn on **Developer mode**, then choose **Load unpacked** and select the extracted `Lumen` folder.
+3. Follow the [Windows setup guide](SETUP.md#install-on-windows) to install Google Antigravity, register the helper, and sign in.
 
 ## How to use Lumen
 
