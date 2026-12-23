@@ -156,9 +156,12 @@ $('ask').form.onsubmit=async e=>{
  const epicSearch=task&&!visual&&!attachments.length&&epicSearchRequest(q)
  if(task&&(epicSearch||siteSearch))$('stop').textContent='Take over'
  const visualTarget=!search&&!attachments.length&&visualClickTarget(q)
+ const quizTask=!search&&!attachments.length&&quizTaskRequest(q)
  let reply,offer=false
  if(attachments.length&&(task||search))throw Error("Select Chat to send files.")
- if(epicSearch){
+ if(quizTask){
+ reply=await runQuizTask()
+ }else if(epicSearch){
  reply=await browseEpicStore(epicSearch)
  }else if(visualTarget){
  reply=await clickWithVision(visualTarget)

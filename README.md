@@ -14,6 +14,7 @@ Lumen is an AI side panel for your browser. Ask questions about a page, attach s
 
 ## Good to know
 
+- **Quiz Auto Browse.** Say “Solve this quiz” to work through supported multiple-choice quizzes. Use **Stop** to interrupt. Lumen pauses before final submission or results. The quiz page and its embed may need site access.
 - **Google Drive is optional.** Local uploads work without it. See [Drive Picker setup](SETUP.md#optional-google-drive-picker-setup) to import files, including PDFs with selectable text.
 - **Model access depends on your Google account and Antigravity.** A Gemini subscription alone does not guarantee access to every model.
 - **Chats are saved in your browser profile.** Lumen sends prompts, selected attachments, and shared tab context to Google when you ask. See [data and privacy](SETUP.md#data-and-privacy).
