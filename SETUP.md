@@ -2,6 +2,12 @@
 
 ## Install on Windows
 
+Run **Lumen Setup** from the GitHub release. The installer copies Lumen to `%LOCALAPPDATA%\Lumen\Lumen`, registers the helper for your Windows account, and opens Brave's extensions page when Brave is installed in a standard location. Enable **Developer mode**, click **Load unpacked**, and paste the folder path the installer copied. For an existing installation from that folder, click **Reload** instead.
+
+The installer registers the same Lumen-only helper under Brave and the Chrome fallback. It requires no administrator access. The installer is unsigned. The Google Antigravity CLI is a separate prerequisite for AI chat.
+
+### Manual installation from the source ZIP
+
 1. Extract the release to a stable folder. Install current Brave, Windows .NET Framework 4.x, and the official [Google Antigravity CLI](https://antigravity.google/). The helper expects the Windows CLI at `%LOCALAPPDATA%\agy\bin\agy.exe`. Verify with `Test-Path "$env:LOCALAPPDATA\agy\bin\agy.exe"`.
 2. Open `brave://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the **Lumen** directory. Copy its 32-character extension ID. Keep the folder in place so its unpacked ID remains stable.
 3. Open PowerShell in the extracted release directory. Build and register the Windows helper for your current account:
