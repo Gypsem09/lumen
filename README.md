@@ -12,9 +12,21 @@ Lumen is an AI side panel for your browser. Ask questions about a page, attach s
 2. In Brave, open `brave://extensions`, turn on **Developer mode**, then choose **Load unpacked** and select the extracted `Lumen` folder.
 3. Follow the [Windows setup guide](SETUP.md#install-on-windows) to install Google Antigravity, register the helper, and sign in.
 
+## How to use Lumen
+
+| Mode | What it does | Try saying |
+| --- | --- | --- |
+| **Chat** | Ask a question, summarize a page, or discuss an attached file. Turn on **This tab** when your question depends on the current page. | “Summarize this page in three bullets.” |
+| **Task** | Ask Lumen to act in the browser, such as opening a site, searching, or scrolling. Some actions need approval. | “Scroll until you find a YouTube video related to RDR2.” |
+| **Quiz Auto Browse** | Select answers and advance through supported quizzes. Use **Stop** to interrupt. Lumen pauses before final submission or results. | “Solve this quiz.” |
+| **Search Google** | Choose **+ → Search Google** to open search results in Brave. | “Brave keyboard shortcuts” |
+
+**This tab** shares text from the current page with your message. Use **Chat + This tab** for questions about what you’re browsing. To share a specific area as an image, use **Select from screen**. **Automatic screen context** is a separate setting under **Account**.
+
+Type **`ans`** to get quiz answers in chat, with scrolling when needed. Use **“Solve this quiz”** when you want Lumen to select answers on the page.
+
 ## Good to know
 
-- **Quiz Auto Browse.** Say “Solve this quiz” to work through supported multiple-choice quizzes. Use **Stop** to interrupt. Lumen pauses before final submission or results. The quiz page and its embed may need site access.
 - **Google Drive is ready to open.** Choose **+ → Add from Google Drive → Open Google Picker**, then choose your Google account and select files. You can also upload local files. See [Drive Picker help](SETUP.md#google-drive-picker).
 - **Model access depends on your Google account and Antigravity.** A Gemini subscription alone does not guarantee access to every model.
 - **Chats are saved in your browser profile.** Lumen sends prompts, selected attachments, and shared tab context to Google when you ask. See [data and privacy](SETUP.md#data-and-privacy).
