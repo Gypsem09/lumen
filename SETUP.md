@@ -8,7 +8,7 @@
    .\scripts\Register-Bridge.ps1
    ```
 
-   The script checks for Antigravity, detects Lumen’s extension ID, and registers the helper for your Windows account. No administrator access is required.
+   The script checks for Antigravity, detects Lumen’s extension ID, and registers the helper for your Windows account. It adds both the Brave and Chrome registry entries because some Brave installations use the Chrome entry. Only the matching Lumen extension ID can connect through either entry. No ID copying or administrator access is required.
 2. Open `brave://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the extracted **Lumen** folder.
 3. Open Lumen from a web tab. Under **Account**, choose **Sign in with Google** if prompted, then click **Check connection**.
 
@@ -40,7 +40,7 @@ Lumen saves chat messages and attachment names in Brave's profile-local extensio
 
 ## Troubleshooting
 
-- **Native host not found**. Confirm you registered the ID displayed in the current profile. Check the generated manifest and executable paths, restart Brave, and use the optional Chrome registry fallback if needed.
+- **Native host not found**. Run the setup command again from the extracted folder, fully restart Brave, and click **Check connection**. The Chrome registry fallback is automatic. If you previously disabled it with `-UseChromeRegistryFallback:$false`, omit that flag.
 - **Helper found but signed out**. Verify the CLI exists at the expected path, finish its official Google login, and use **Check connection**. Account eligibility, quota, and model availability are controlled by Google.
 - **Picker stays on Connecting**. Check the exact extension origin, deployed URL and opener headers. OAuth origin errors usually indicate a mismatched authorized JavaScript origin. A key error can indicate API or referrer restrictions. Confirm test-user access if OAuth is in Testing.
 - **PDF is missing or rejected**. Use the current Picker deployment and extension together, choose **PDFs**, and confirm the account can download the file. For scans, use a PDF with a selectable text layer.

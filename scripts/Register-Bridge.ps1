@@ -3,7 +3,7 @@ param(
  [ValidatePattern('^[a-p]{32}$')][string]$ExtensionId,
  [string]$OutputDirectory = (Join-Path $env:LOCALAPPDATA 'LumenReleaseBridge'),
  [switch]$BuildOnly,
- [switch]$UseChromeRegistryFallback
+ [switch]$UseChromeRegistryFallback = $true
 )
 $ErrorActionPreference = 'Stop'
 if (!$ExtensionId) {
