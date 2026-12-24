@@ -2,18 +2,15 @@
 
 ## Install on Windows
 
-1. Extract the release to a stable folder. Install current Brave, Windows .NET Framework 4.x, and the official [Google Antigravity CLI](https://antigravity.google/). The helper expects the Windows CLI at `%LOCALAPPDATA%\agy\bin\agy.exe`. Verify with `Test-Path "$env:LOCALAPPDATA\agy\bin\agy.exe"`.
-2. Open `brave://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the **Lumen** directory. Copy its 32-character extension ID. Keep the folder in place so its unpacked ID remains stable.
-3. Open PowerShell in the extracted release directory. Build and register the Windows helper for your current account:
+1. Install the official [Google Antigravity CLI](https://antigravity.google/), then extract the Lumen ZIP. Open PowerShell in the extracted folder and run:
 
    ```powershell
-   .\scripts\Register-Bridge.ps1 -ExtensionId '<your extension ID>'
+   .\scripts\Register-Bridge.ps1
    ```
 
-   The script compiles the C# source using the .NET Framework compiler, copies the CLI permissions settings, writes a native messaging manifest limited to your extension ID, and registers the host under Brave's current-user registry key. It needs no administrator access and uses `%LOCALAPPDATA%\LumenReleaseBridge` by default. Use `-BuildOnly` to generate files without registering. On the release test machine, Brave needed the Chrome registry fallback. If Brave cannot resolve the host, rerun with `-UseChromeRegistryFallback` to also register this same host and allowed extension ID under Chrome's current-user key. Restart Brave after registering if needed. [Native messaging reference](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging)
-4. Pin the extension and open its panel from a web tab. Open **Account → Sign in with Google** and complete the official Antigravity flow. Return to **Check connection** and send a test message. **Switch Google account** changes the CLI's shared local login for this Windows user.
-
-For a fresh profile, use a separate Brave user data directory or create a new Brave profile, load this release's unpacked folder, and use its displayed extension ID for registration. Native registration and the Antigravity CLI session are per Windows user; a fresh Brave profile does not isolate CLI sign-in.
+   The script checks for Antigravity, detects Lumen’s extension ID, and registers the helper for your Windows account. No administrator access is required.
+2. Open `brave://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the extracted **Lumen** folder.
+3. Open Lumen from a web tab. Under **Account**, choose **Sign in with Google** if prompted, then click **Check connection**.
 
 ## Google Drive Picker
 
