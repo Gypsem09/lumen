@@ -20,11 +20,11 @@ dialog{width:min(92vw,410px);border:1px solid #414453;border-radius:24px;backgro
 .reply p{margin:0 0 .75em;color:inherit}.reply ul,.reply ol{margin:.25em 0 .75em;padding-inline-start:1.5em}.reply li+li{margin-top:.4em}.reply strong{font-weight:700;font-size:inherit}.reply code{display:inline;color:inherit;background:#ffffff15;padding:.05em .28em;border-radius:.2em}.reply pre{white-space:pre-wrap;background:#ffffff10;padding:.65em;overflow-wrap:anywhere}.reply pre code{padding:0;background:none}.reply>:last-child{margin-bottom:0}
 #chatList .savedChatRow{display:flex;gap:8px;align-items:center}#chatList .savedChatRow button:first-child{min-width:0;flex:1}#chatList .deleteChat{width:auto;flex:none;color:#ffb9c1}#chatListStatus:empty{display:none}
 #tabCard{display:flex;gap:6px;align-items:center;margin-bottom:8px;border:1px solid #414653;border-radius:12px;padding:6px}.tabText{flex:1;min-width:0;padding-left:6px}.tabText strong,.tabText small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.tabText strong{font-size:13px}#tabCard button{white-space:nowrap;font-size:11px;padding:6px}#detachTab{font-size:17px!important}
-#modelControl{position:relative;margin-inline-start:auto;min-width:0;max-width:58%}
+#modelControl{position:static;margin-inline-start:auto;min-width:0;max-width:50%;flex:0 1 auto}
 #modelPicker{display:flex;align-items:center;gap:6px;max-width:100%;background:transparent;color:#bfd2ff;font-size:13px;padding:7px}
 #modelLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #modelPicker[aria-expanded=false] .modelCaret{transform:rotate(180deg)}
-#modelMenu{position:absolute;z-index:5;bottom:calc(100% + 10px);right:0;width:min(330px,calc(100vw - 45px));padding:7px;background:#20232d;border:1px solid #424756;border-radius:18px;box-shadow:0 10px 32px #0008}
+#modelMenu{position:absolute;z-index:5;bottom:calc(100% + 10px);right:0;width:min(330px,100%);padding:7px;background:#20232d;border:1px solid #424756;border-radius:18px;box-shadow:0 10px 32px #0008}
 #modelRows{max-height:min(48vh,360px);overflow:auto}
 #modelMenu .modelRow{display:grid;grid-template-columns:32px 1fr auto;gap:9px;align-items:center;text-align:left;width:100%;margin:0;border-radius:12px;background:transparent;padding:9px;font-size:14px}
 #modelMenu .modelRow:hover,#modelMenu .modelRow:focus-visible{background:#30374b}
@@ -35,7 +35,7 @@ dialog{width:min(92vw,410px);border:1px solid #414453;border-radius:24px;backgro
 #allModels{width:100%;text-align:left;margin-top:6px}
 #modelStatus{font-size:12px;margin:5px 8px}#modelStatus:empty{display:none}
 #modelControl span{padding:0;background:transparent;border-radius:0;text-align:left;font-size:inherit}#modelControl .modelIcon{display:grid;background:#3b455f;border-radius:10px;text-align:center}#modelControl .modelBadge{font-size:11px;background:#b1c7fe;border-radius:12px;padding:3px 6px}
-.thinkingControl{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #424756;padding:10px 8px;font-size:13px}.thinkingControl select{border:1px solid #596178;border-radius:8px;background:#2a3142;color:#f0f3ff;padding:5px 8px}#lastModel{font-size:12px;color:#b4bdd0;margin:2px 8px 6px}#lastModel:empty{display:none}
+.thinkingControl{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #424756;padding:10px 8px;font-size:13px}.thinkingControl label{white-space:nowrap}.thinkingControl select{width:auto;min-width:110px;margin:0;border:1px solid #596178;border-radius:8px;background:#2a3142;color:#f0f3ff;padding:5px 8px}#lastModel{font-size:12px;color:#b4bdd0;margin:2px 8px 6px}#lastModel:empty{display:none}
 .dialogActions,.driveSearch{display:flex;align-items:center;gap:8px;margin-top:12px}
 .dialogActions button,.driveSearch button{width:auto;flex:1}
 #addSnip,#driveConnect{background:#a9c4ff;color:#101a34}
@@ -59,3 +59,9 @@ dialog:modal{max-height:85vh;overflow:auto}
 
 .lumen-logo{width:26px;height:26px;vertical-align:middle;border-radius:6px}
 #welcome .lumen-logo{width:60px;height:60px;border-radius:14px}
+.row{position:relative;gap:4px}
+#stop{margin:0}
+#mic{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;width:38px;height:38px;padding:0;flex:none;color:#bfd2ff}
+#mic[aria-pressed=true]{background:#c93b4b;color:#fff;animation:lumen-mic-pulse 1.3s ease-in-out infinite}
+@keyframes lumen-mic-pulse{0%,100%{box-shadow:0 0 0 0 #c93b4b66}50%{box-shadow:0 0 0 7px #c93b4b00}}
+@media(max-width:330px){#mic{width:34px;height:34px;padding:0}}

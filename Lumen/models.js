@@ -21,7 +21,7 @@ function routeModel(models,settings,question,{media=false,quickMatch=false}={}){
  const family=settings.family||preferences.map(name=>familyIds.find(id=>id.endsWith('-'+name))).find(Boolean)||familyIds[0]
  const choices=variants.filter(model=>model.family===family)
  if(!choices.length)throw Error('The selected model is unavailable. Choose another model or Auto.')
- const defaultLevel=settings.family?'high':quickMatch?'low':code||complex?'high':media?'medium':'low'
+ const defaultLevel=quickMatch?'low':settings.family?'high':code||complex?'high':media?'medium':'low'
  const level=settings.level||defaultLevel
  const exact=choices.find(model=>model.level===level)
  if(exact)return exact

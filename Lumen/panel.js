@@ -158,10 +158,14 @@ $('ask').form.onsubmit=async e=>{
  const visualTarget=!search&&!attachments.length&&visualClickTarget(q)
  const quizTask=!search&&!attachments.length&&quizTaskRequest(q)
  let reply,offer=false
- const snipToOpen=task&&!search&&attachments.length===1&&snips.has(attachments[0])&&snipNavigationRequest(q)?attachments[0]:null
- if(attachments.length&&(task||search)&&!snipToOpen)throw Error("Select Chat to send files.")
- if(snipToOpen){
- reply=await openWebsiteFromSnip(snipToOpen,q,controller.signal)
+ const imageToOpen=!search&&attachments.length===1&&isImage(attachments[0])&&snipNavigationRequest(q)?attachments[0]:null
+ const screenToOpen=!search&&!attachments.length&&(!share||/\b(?:video|screen|snip|screenshot|image|frame)\b/i.test(q))&&snipNavigationRequest(q)
+ if(attachments.length&&(task||search)&&!imageToOpen)throw Error("Select Chat to send files.")
+ if(imageToOpen){
+ reply=await openWebsiteFromSnip(imageToOpen,q,controller.signal)
+ }else if(screenToOpen){
+ if(retainedSnip&&(/\b(?:snip|screenshot|image)\b/i.test(q)||visualPaused))reply=await openWebsiteFromSnip(retainedSnip,q,controller.signal)
+ else reply=await openWebsiteFromScreen(q,controller.signal)
  }else if(quizTask){
  reply=await runQuizTask()
  }else if(epicSearch){
