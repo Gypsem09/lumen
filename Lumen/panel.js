@@ -158,8 +158,11 @@ $('ask').form.onsubmit=async e=>{
  const visualTarget=!search&&!attachments.length&&visualClickTarget(q)
  const quizTask=!search&&!attachments.length&&quizTaskRequest(q)
  let reply,offer=false
- if(attachments.length&&(task||search))throw Error("Select Chat to send files.")
- if(quizTask){
+ const snipToOpen=task&&!search&&attachments.length===1&&snips.has(attachments[0])&&snipNavigationRequest(q)?attachments[0]:null
+ if(attachments.length&&(task||search)&&!snipToOpen)throw Error("Select Chat to send files.")
+ if(snipToOpen){
+ reply=await openWebsiteFromSnip(snipToOpen,q,controller.signal)
+ }else if(quizTask){
  reply=await runQuizTask()
  }else if(epicSearch){
  reply=await browseEpicStore(epicSearch)
