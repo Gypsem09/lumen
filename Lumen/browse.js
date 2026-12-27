@@ -423,10 +423,13 @@ function scrollRequest(input){
  const term=topic?.[1]||query
  return term?{url:start?.url,term,up:parts[2]?.toLowerCase()==='up',related:!!topic}:null
 }
-function scanViewport(term,up,origin,selectedId){
+function scanViewport(term,up,origin,selectedId,checkOnly=false){
  if(location.origin!==origin)return {blocked:true}
  const youtube=/(^|\.)youtube\.com$/.test(location.hostname)
  const normalize=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+ const topicAliases=s=>normalize(s)
+  .replace(/\b(?:grand theft auto|gta)\s*(?:vi|6)\b/g,'gta6')
+  .replace(/\b(?:red dead redemption|rdr)\s*(?:ii|2)\b/g,'rdr2')
  const words=normalize(term).split(' ').filter(Boolean)
  const selector=youtube?'a[href*="/watch?"],a[href*="/shorts/"]':'h1,h2,h3,h4,h5,h6,a,p,li,button,[role=heading],article,span'
  for(const node of document.querySelectorAll(selector)){
@@ -437,12 +440,15 @@ function scanViewport(term,up,origin,selectedId){
  const tokens=new Set(normalize(label).split(' '))
  if(selectedId){
   if(new URL(node.href).searchParams.get('v')!==selectedId)continue
+ }else if(checkOnly){
+  const topic=topicAliases(term)
+  if(!topic||!((' '+topicAliases(label)+' ').includes(' '+topic+' ')))continue
  }else if(!words.length||!words.every(w=>tokens.has(w)))continue
  node.scrollIntoView({block:'center',behavior:'instant'})
  node.animate?.([{outline:'4px solid #649aff',outlineOffset:'4px'},{outline:'4px solid transparent',outlineOffset:'8px'}],{duration:6500})
  return {match:selectedId||label.slice(0,220)}
  }
- if(selectedId)return {missing:true}
+ if(selectedId||checkOnly)return {missing:true}
  const root=document.scrollingElement
  const end=up?root.scrollTop<=1:root.scrollTop+root.clientHeight>=root.scrollHeight-2
  root.scrollBy({top:(up?-1:1)*Math.max(100,Math.floor(innerHeight*.68)),behavior:'instant'})
@@ -466,7 +472,7 @@ async function scrollUntil(plan){
  if(!term)throw Error('Include a title or topic to find.')
  const fallback=youtube&&!plan.up&&!!plan.url&&new URL(plan.url).pathname==='/'
  const seen=new Set()
- let compared=0,consented=false
+ let consented=false
  for(let pass=0;pass<(fallback?2:1);pass++){
  if(pass){
  signal.throwIfAborted()
@@ -483,7 +489,11 @@ async function scrollUntil(plan){
  if(!current.active||current.pendingUrl||!current.url?.startsWith(origin+'/'))throw Error('Page changed. Scan stopped.')
  note('Looking for “'+term+'” · '+(i+1)+' of '+limit+(pass?' · YouTube search':''))
  const target=doc?{tabId:tab.id,documentIds:[doc]}:{tabId:tab.id}
- if(youtube&&compared<8&&!/^["“].+["”]$/.test(term)&&(!pass||plan.related)){
+ if(youtube&&plan.related){
+  const [titleMatch]=await chrome.scripting.executeScript({target,func:scanViewport,args:[term,plan.up,origin,null,true]})
+  if(titleMatch?.result?.match)return (pass?'Found in YouTube search':'Found on the page')+' — '+titleMatch.result.match
+ }
+ if(youtube&&!/^["“].+["”]$/.test(term)&&(!pass||plan.related)){
   const [snapshot]=await chrome.scripting.executeScript({target,func:visibleVideos})
   const candidates=(snapshot?.result||[]).filter(card=>!seen.has(card.id)).slice(0,10)
   if(candidates.length){
@@ -496,7 +506,6 @@ async function scrollUntil(plan){
    signal.throwIfAborted()
    note('Checking YouTube titles and thumbnails for “'+term+'”…')
    const selected=await matchHistoryThumbnail(current,candidates,term,{quickMatch:true})
-   compared++
    candidates.forEach(card=>seen.add(card.id))
    signal.throwIfAborted()
    const latest=await chrome.tabs.get(tab.id)
