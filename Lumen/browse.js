@@ -23,7 +23,7 @@ const engines={
 }
 function quickRoute(q){
  const input=q.trim().replace(/^please\s+/i,'')
- const key=name=>/^yt$/i.test(name)?'youtube':Object.keys(engines).find(k=>[k,engines[k][0],engines[k][0].replace(/^(www|en)\./,'')].includes(name.toLowerCase().replace(/^https?:\/\//,'').replace(/\/$/,'')))
+ const key=name=>/^yt$/i.test(name)?'youtube':/^gmaps$/i.test(name)?'maps':Object.keys(engines).find(k=>[k,engines[k][0],engines[k][0].replace(/^(www|en)\./,'')].includes(name.toLowerCase().replace(/^https?:\/\//,'').replace(/\/$/,'')))
  const open=input.match(/^(?:open|visit|go to|navigate to|browse)\s+([^\s,]+)(?:[,\s]+(?:(?:and\s+)?(?:then\s+)?)(?:search|look up|find)(?:\s+for)?\s+(.+))?$/i)
  const first=input.match(/^search\s+(?:on\s+)?(\S+)\s+for\s+(.+)$/i)
  const last=input.match(/^(?:search(?: for)?|find|look up)\s+(.+?)\s+on\s+(\S+)$/i)
@@ -544,7 +544,41 @@ async function runAutoBrowse(goal){
  for(let step=1;step<=12;step++){
   signal.throwIfAborted()
   let [tab]=await chrome.tabs.query({active:true,currentWindow:true})
-  if(!/^https?:/.test(tab?.url||''))throw Error('Open a web page first to use Auto Browse.')
+  if(!/^https?:/.test(tab?.url||'')){
+   const start=destination(goal)
+   let destUrl=start?.url||null
+   if(!destUrl){
+    note('Auto Browse · choosing starting site…')
+    const model=await modelForRequest(goal,{quickMatch:true})
+    signal.throwIfAborted()
+    const startPrompt=[
+     'You are an Auto Browse browser automation agent. The active tab is currently not a web page ('+(tab?.url||'new tab')+').',
+     'User goal: '+JSON.stringify(goal),
+     'Choose a public https:// starting URL to begin the user\'s goal, or return done/fail if not applicable.',
+     'Return ONLY one JSON object:',
+     '{"action":"navigate","url":"https://..."}',
+     '{"action":"done","summary":"brief result"}',
+     '{"action":"fail","reason":"why impossible"}'
+    ].join('\n\n')
+    const result=await requestHost({type:'chat',model:model.id,prompt:startPrompt},signal)
+    signal.throwIfAborted()
+    const plan=parseAutoBrowsePlan(result.answer)
+    if(!plan||typeof plan.action!=='string')throw Error('Auto Browse could not choose a starting website.')
+    if(plan.action==='done')return plan.summary||'Done.'
+    if(plan.action==='fail')throw Error(plan.reason||'Could not complete that task.')
+    if(plan.action!=='navigate'||!plan.url)throw Error('Auto Browse could not choose a starting website.')
+    destUrl=plan.url
+   }
+   let dest
+   try{dest=new URL(destUrl)}catch{throw Error('Invalid destination URL.')}
+   if(!/^https?:$/.test(dest.protocol)||dest.username||dest.password)throw Error('Blocked unsafe navigation URL.')
+   const isBlank=!tab?.url||/^(?:brave|chrome|edge|about):\/\/?(?:newtab|blank)/i.test(tab.url)
+   if(tab?.id&&isBlank)await chrome.tabs.update(tab.id,{url:dest.href})
+   else await chrome.tabs.create({url:dest.href,active:true})
+   done.push('Opened '+dest.hostname+(dest.pathname==='/'?'':dest.pathname))
+   await pause(700)
+   continue
+  }
   tab=await ready(tab.id)
   signal.throwIfAborted()
   note('Auto Browse · step '+step+'…')

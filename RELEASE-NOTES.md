@@ -1,6 +1,13 @@
-# Lumen v1.2.1 source preview
+# Lumen v1.2.2 source preview
 
 ## What's new
+
+- **Voice commands:** Added a microphone button (`#mic`) in the composer to capture speech, auto-stop on silence, transcribe with Gemini, and run commands hands-free (with a fallback tab for side-panel mic permission).
+- **Open websites from screen or video:** Saying `"Open the website shown in the video"` (or on screen) now works directly in both Chat and Task modes without needing a manual screen snip.
+- **Auto Browse & routing improvements:** Auto Browse can now start directly from a New Tab or non-web page, `gmaps` routes to Google Maps, and YouTube section commands (`yt history`, `subscriptions`, `shorts`, `liked videos`, `watch later`) open directly.
+- **Faster snips & UI polish:** Parallelized snip image encoding with `quickMatch: true`, and fixed model picker popover alignment in the composer row.
+
+## Previous v1.2.1 highlights
 
 - The Drive Picker uses the official hosted URL by default. Sign in and select files without setting up Google Cloud or hosting a Picker.
 - This release has a fixed extension ID. Existing users may need to register that ID with the helper again. Older chats remain with the prior installation.

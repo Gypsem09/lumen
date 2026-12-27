@@ -2,13 +2,13 @@
 
 ![Lumen logo](Lumen/icons/lumen-128.png)
 
-Lumen is an AI side panel for your browser. Ask questions about a page, attach screenshots and files, and search YouTube using video titles and thumbnails.
+Lumen is an AI side panel for your browser. Ask questions about a page, use voice commands, attach screenshots and files, and search YouTube using video titles and thumbnails.
 
 **Tested in Brave on Windows.** It may also work in other Chromium browsers, such as Chrome and Edge. Those browsers have not been tested with this release.
 
 ## Get started
 
-1. [Download the v1.2.1 prerelease ZIP](https://github.com/Gypsem09/lumen/releases/download/v1.2.1/lumen-v1.2.1-source.zip) and extract it.
+1. [Download the v1.2.2 prerelease ZIP](https://github.com/Gypsem09/lumen/releases/download/v1.2.2/lumen-v1.2.2-source.zip) and extract it.
 2. In Brave, open `brave://extensions`, turn on **Developer mode**, then choose **Load unpacked** and select the extracted `Lumen` folder.
 3. Follow the [Windows setup guide](SETUP.md#install-on-windows) to install Google Antigravity, register the helper, and sign in.
 
@@ -17,7 +17,8 @@ Lumen is an AI side panel for your browser. Ask questions about a page, attach s
 | Mode | What it does | Try saying |
 | --- | --- | --- |
 | **Chat** | Ask a question, summarize a page, or discuss an attached file. Turn on **This tab** when your question depends on the current page. | “Summarize this page in three bullets.” |
-| **Task** | Ask Lumen to act in the browser, such as opening a site, searching, or scrolling. Some actions need approval. | “Scroll until you find a YouTube video related to RDR2.” |
+| **Task** | Ask Lumen to act in the browser, such as opening a site, searching, scrolling, or starting Auto Browse from a New Tab. Some actions need approval. | “Open gmaps and find good places to hangout with friends.” |
+| **Voice** | Click the microphone button to speak a command, question, or URL request using your mic. | “Open the website shown in the video.” |
 | **Quiz Auto Browse** | Select answers and advance through supported quizzes. Use **Stop** to interrupt. Lumen pauses before final submission or results. | “Solve this quiz.” |
 | **Search Google** | Choose **+ → Search Google** to open search results in Brave. | “Brave keyboard shortcuts” |
 
