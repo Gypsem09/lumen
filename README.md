@@ -12,6 +12,16 @@ Lumen is an AI side panel for your browser. Ask questions about a page, use voic
 2. In Brave, open `brave://extensions`, turn on **Developer mode**, then choose **Load unpacked** and select the extracted `Lumen` folder.
 3. Follow the [Windows setup guide](SETUP.md#install-on-windows) to install Google Antigravity, register the helper, and sign in.
 
+## Updating without losing data
+
+Lumen saves your chats, model preferences, automatic screen capture setting, Drive Picker URL, and visual search permissions in your browser profile (`chrome.storage.local`).
+
+1. **Do not** click **Remove** on the existing extension in `brave://extensions` (removing it deletes your saved chats and settings, and loading a different folder can change the extension ID).
+2. Download and extract the new release ZIP, then copy its `Lumen` files **into the exact same folder** you originally loaded (replacing the old files).
+3. Open `brave://extensions`, find **Lumen**, and click the **Reload (↻)** button.
+
+*(If you update from a packaged/store build with the same extension ID, your data is preserved automatically.)*
+
 ## How to use Lumen
 
 | Mode | What it does | Try saying |
