@@ -151,10 +151,14 @@ $('ask').form.onsubmit=async e=>{
  try{
  const video=!attachments.length&&!search&&videoRequest(q)
  const scan=!visual&&!attachments.length&&!search&&!share&&scrollRequest(q)
- const route=visual||share||scan||attachments.length?null:search?{only:true,url:'https://www.google.com/search?q='+encodeURIComponent(q)}:destination(q)
+ let route=visual||share||scan||attachments.length?null:search?{only:true,url:'https://www.google.com/search?q='+encodeURIComponent(q)}:destination(q)
+ if(route?.requireSameSite){
+  const [active]=await chrome.tabs.query({active:true,currentWindow:true})
+  if(!/^https?:/.test(active?.url||'')||new URL(active.url).hostname!==route.sameSite)route=null
+ }
  const siteSearch=!visual&&!share&&!scan&&!search&&!attachments.length&&siteSearchRequest(q)
  const epicSearch=task&&!visual&&!attachments.length&&epicSearchRequest(q)
- if(task&&(epicSearch||siteSearch))$('stop').textContent='Take over'
+ if(task)$('stop').textContent='Take over'
  const visualTarget=!search&&!attachments.length&&visualClickTarget(q)
  const quizTask=!search&&!attachments.length&&quizTaskRequest(q)
  let reply,offer=false
@@ -179,18 +183,28 @@ $('ask').form.onsubmit=async e=>{
  }else if(siteSearch&&(!route?.only||/\s+(?:in|using|with|via)\s+the\s+search\b/i.test(q))){
  reply=await searchCurrentSite(siteSearch)
  }else if(route?.only){
- await chrome.tabs.create({url:route.url,active:true})
- reply='Opened '+new URL(route.url).hostname
+ reply=await navigateRoute(route)
  mode(false)
- }else if(!visual&&!share&&!attachments.length&&/^(?:scroll (?:up|down)$|click |(?:enter|type) .+ (?:into|in) |(?:open|visit|go to) .+ then )/i.test(q)){
+ }else if(!visual&&!share&&!attachments.length&&(task||/^(?:scroll (?:up|down)$|click |press |tap |(?:enter|type) .+ (?:into|in) |(?:open|visit|go to) .+ then )/i.test(q))){
 
 if($('access').textContent.startsWith('Enable')){
- if(!await chrome.permissions.request(scope))throw Error('Website access is required for multi-step tasks.')
+ if(!await chrome.permissions.request(scope))throw Error('Website access is required for Auto Browse.')
  await refreshAccess()
  }
  if(!await hasAccess())throw Error('Enable website access under More tools.')
 
- reply=await runTask(q,route)
+ if(!task&&/^(?:scroll (?:up|down)$|click (?:on )?\S+$|(?:enter|type) .+ (?:into|in) |(?:open|visit|go to) .+ then )/i.test(q)){
+  try{reply=await runTask(q,route)}
+  catch(err){
+   if(/Could not identify a unique control|Use commands such as/i.test(err.message)){
+    $('stop').textContent='Take over'
+    reply=await runAutoBrowse(q)
+   }else throw err
+  }
+ }else{
+  $('stop').textContent='Take over'
+  reply=await runAutoBrowse(q)
+ }
  if(!reply)throw Error('Choose a starting website and retry.')
  }else{
  let prompt=q
