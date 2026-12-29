@@ -1,6 +1,13 @@
-# Lumen v1.2.2 source preview
+# Lumen v1.2.3 source preview
 
 ## What's new
+
+- **Ask follow-ups on selected text:** Highlight any section of a Lumen reply to show the floating **↪ Ask Lumen** pill and quote that excerpt directly into your next question.
+- **Copy & edit prompts:** Copy any sent prompt with one click, or click **Edit** to load it back into the composer and resend from that turn onward.
+- **Per-tab chats:** Opening a new tab starts a fresh chat in Lumen, and switching back to an earlier tab automatically restores that tab's conversation.
+- **Update guide:** Documented how to update unpacked installs without losing `chrome.storage.local` data in `README.md`.
+
+## Previous v1.2.2 highlights
 
 - **Voice commands:** Added a microphone button (`#mic`) in the composer to capture speech, auto-stop on silence, transcribe with Gemini, and run commands hands-free (with a fallback tab for side-panel mic permission).
 - **Open websites from screen or video:** Saying `"Open the website shown in the video"` (or on screen) now works directly in both Chat and Task modes without needing a manual screen snip.
