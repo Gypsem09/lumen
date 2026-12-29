@@ -65,3 +65,17 @@ dialog:modal{max-height:85vh;overflow:auto}
 #mic[aria-pressed=true]{background:#c93b4b;color:#fff;animation:lumen-mic-pulse 1.3s ease-in-out infinite}
 @keyframes lumen-mic-pulse{0%,100%{box-shadow:0 0 0 0 #c93b4b66}50%{box-shadow:0 0 0 7px #c93b4b00}}
 @media(max-width:330px){#mic{width:34px;height:34px;padding:0}}
+#quoteAction{position:fixed;z-index:6;padding:7px 13px;border-radius:999px;background:#262934;border:1px solid #4c5368;color:#f0f4ff;font-size:13px;font-weight:500;box-shadow:0 8px 24px #000a;white-space:nowrap}
+#quoteAction:hover{background:#343a4b}
+#quoteCard{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;padding:10px 12px;border-radius:16px;background:#2b303c;border:1px solid #3f4556}
+#quoteCard .quoteArrow{padding:0;background:transparent;border-radius:0;color:#9fb4e8;font-size:14px;line-height:1.4;flex:none}
+#quoteText{flex:1;min-width:0;padding:0;background:transparent;border-radius:0;text-align:left;font-size:13px;line-height:1.4;color:#d6def2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;cursor:default}
+#quoteText:hover{background:transparent}
+#clearQuote{width:24px;height:24px;padding:0;flex:none;border-radius:50%;background:#3a4050;color:#d9e0f2;font-size:15px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+#clearQuote:hover{background:#4b5266}
+.userTurn{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.userTurn.editing .user{outline:1.5px solid #829ddd}
+.promptActions{display:flex;gap:4px;opacity:.75;transition:opacity .15s ease}
+.userTurn:hover .promptActions,.userTurn:focus-within .promptActions{opacity:1}
+.promptActions button{background:transparent;border:1px solid #ffffff1f;color:#b7c4e6;font-size:11px;padding:3px 9px;border-radius:999px}
+.promptActions button:hover{background:#2d3446;color:#eff4ff}

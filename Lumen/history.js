@@ -1,6 +1,17 @@
 let activeChat=null
+let tabChats={}
+let currentTabId=null
+let panelWindowId=null
 const chatPrefix='lumen.chat.'
 const activeChatKey='lumen.activeChat'
+const tabChatsKey='lumen.tabChats'
+
+async function setTabChat(tabId,chatId){
+ if(tabId==null)return
+ if(chatId)tabChats[tabId]=chatId
+ else delete tabChats[tabId]
+ try{await chrome.storage.local.set({[tabChatsKey]:tabChats})}catch{}
+}
 
 function rebuildContext(){
  historyText=(activeChat?.messages||[]).map(({role,text})=>
@@ -8,7 +19,7 @@ function rebuildContext(){
  ).join('\n').slice(-24000)
 }
 
-async function saveTurn(question,userText,reply){
+async function saveTurn(question,userText,reply,tabId=currentTabId){
  const now=Date.now()
  if(!activeChat){
  activeChat={id:crypto.randomUUID(),title:question.replace(/\s+/g,' ').slice(0,80),updated:now,messages:[]}
@@ -16,9 +27,11 @@ async function saveTurn(question,userText,reply){
  activeChat.messages.push({role:'user',text:userText},{role:'assistant',text:reply})
  activeChat.updated=now
  rebuildContext()
+ if(tabId!=null)tabChats[tabId]=activeChat.id
  await chrome.storage.local.set({
  [chatPrefix+activeChat.id]:activeChat,
- [activeChatKey]:activeChat.id
+ [activeChatKey]:activeChat.id,
+ [tabChatsKey]:tabChats
  })
 }
 
@@ -51,7 +64,10 @@ async function listChats(){
  if(controller)return
  $('historyDialog').close()
  displayChat(chat)
- try{await chrome.storage.local.set({[activeChatKey]:chat.id})}
+ try{
+  if(currentTabId!=null)await setTabChat(currentTabId,chat.id)
+  await chrome.storage.local.set({[activeChatKey]:chat.id})
+ }
  catch{note('Opened the chat, but could not save it as the last open chat.')}
  }
  const row=document.createElement('div')
@@ -73,6 +89,8 @@ async function deleteChat(chat,button){
  button.disabled=true
  try{
  await chrome.storage.local.remove(chatPrefix+chat.id)
+ for(const [tid,cid] of Object.entries(tabChats))if(cid===chat.id)delete tabChats[tid]
+ await chrome.storage.local.set({[tabChatsKey]:tabChats}).catch(()=>{})
  await listChats()
  }catch{
  button.disabled=false
@@ -89,13 +107,47 @@ chrome.storage.onChanged.addListener((changes,area)=>{
  if($('historyDialog').open&&Object.keys(changes).some(key=>key.startsWith(chatPrefix)))listChats()
 })
 
+async function syncTabChat(tabId){
+ if(tabId==null||controller||voiceAbort||switchingAccount)return
+ currentTabId=tabId
+ const chatId=tabChats[tabId]
+ if(!chatId){
+  if(activeChat||$('log').querySelector('.userTurn, article.reply'))reset()
+  return
+ }
+ if(activeChat?.id===chatId)return
+ const key=chatPrefix+chatId
+ const chat=(await chrome.storage.local.get(key))[key]
+ if(currentTabId!==tabId||controller||voiceAbort)return
+ if(chat)displayChat(chat)
+ else{
+  await setTabChat(tabId,null)
+  if(activeChat||$('log').querySelector('.userTurn, article.reply'))reset()
+ }
+}
+
 async function restoreChat(){
- const saved=await chrome.storage.local.get(activeChatKey)
- if(!saved[activeChatKey])return
- const key=chatPrefix+saved[activeChatKey]
+ const [[tab],saved]=await Promise.all([
+  chrome.tabs.query({active:true,currentWindow:true}),
+  chrome.storage.local.get([activeChatKey,tabChatsKey])
+ ])
+ panelWindowId=tab?.windowId??null
+ currentTabId=tab?.id??null
+ if(saved[tabChatsKey]&&typeof saved[tabChatsKey]==='object')tabChats=saved[tabChatsKey]
+ const chatId=currentTabId!=null?tabChats[currentTabId]:null
+ if(!chatId)return
+ const key=chatPrefix+chatId
  const chat=(await chrome.storage.local.get(key))[key]
  if(chat&&!controller&&!activeChat&&!$('ask').value.trim())displayChat(chat)
 }
+
+chrome.tabs.onActivated.addListener(info=>{
+ if(panelWindowId!==null&&info.windowId!==panelWindowId)return
+ syncTabChat(info.tabId).catch(()=>{})
+})
+chrome.tabs.onRemoved.addListener(tabId=>{
+ if(tabChats[tabId])setTabChat(tabId,null).catch(()=>{})
+})
 
 $('history').onclick=()=>{
  if(controller)return
